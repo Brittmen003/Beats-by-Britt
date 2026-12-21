@@ -33,7 +33,7 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-
 <header class="top"><div class="crumb">BEATS BY BRITT <span class="muted">/</span> <span id="crumb">Overview</span></div><div class="profile"><div class="avatar">B</div><span>Business owner</span></div></header>
 <div class="content">
 <section class="page active" id="overview">
-<div class="notice">Preview environment · Entries are saved only in this browser. Do not enter sensitive financial or client information until private login and secure storage are implemented.</div>
+<div class="notice">Public preview · Entries and calculator inputs stay in this open session only. Refreshing clears them. Do not enter sensitive financial or client information.</div>
 <div class="heading"><div><div class="eyebrow">Your business, in focus</div><h1>Good afternoon, Britt.</h1><div class="sub">A clear view of where your business stands.</div></div><button class="btn" onclick="openModal()">＋ Add transaction</button></div>
 <div class="grid stats">
 <div class="card"><div class="stat-top">Revenue this month <span class="stat-icon">↗</span></div><div class="stat-value" id="revenue">$0.00</div><div class="stat-note">Income recorded this month</div></div>
@@ -98,10 +98,10 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-
 <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save transaction</button></div>
 </form></div></div>
 <script>
-const KEY='bb-business-studio-v1';let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let entries=[];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0);
 const today=()=>new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function save(){render()}
 function monthEntries(){let m=today().slice(0,7);return entries.filter(x=>x.date.slice(0,7)===m)}
 function sum(arr,type){return arr.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount),0)}
 function render(){
